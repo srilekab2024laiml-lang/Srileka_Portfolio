@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srileka B | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --surface-color: rgba(20, 20, 25, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --accent-1: #6366f1; /* Indigo */
+            --accent-2: #ec4899; /* Pink */
+            --accent-3: #8b5cf6; /* Purple */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 30%),
+                radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.15), transparent 30%);
+            z-index: -1;
+            animation: breathe 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        .name-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--accent-2);
+        }
+
+        /* Cards and Glass Effect */
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Education Layout */
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .edu-title h3 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .edu-subtitle {
+            color: var(--accent-1);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .edu-meta {
+            text-align: right;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .edu-meta .score {
+            display: block;
+            color: #10b981; /* Subtle green for marks */
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Project & Internship Styling */
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-pill {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #d4d4d8;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .name-title { font-size: 3rem; }
+            .edu-header { flex-direction: column; }
+            .edu-meta { text-align: left; margin-top: 10px; }
+            .contact-links { flex-direction: column; align-items: stretch; }
+        }
+
+        /* Simple Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards ease-out;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="container">
+        
+        <!-- Header / Hero Section -->
+        <header class="fade-in">
+            <h1 class="name-title">SRILEKA B</h1>
+            <p class="subtitle">B.E CSE(AIML) Student & Web Developer</p>
+            
+            <div class="contact-links">
+                <a href="tel:7904811214" class="contact-item">
+                    <i data-lucide="phone"></i> 7904811214
+                </a>
+                <a href="mailto:Srileka.b2024laiml@sece.ac.in" class="contact-item">
+                    <i data-lucide="mail"></i> Srileka.b2024laiml@sece.ac.in
+                </a>
+                <a href="#" class="contact-item">
+                    <i data-lucide="github"></i> GitHub
+                </a>
+                <a href="#" class="contact-item">
+                    <i data-lucide="linkedin"></i> LinkedIn
+                </a>
+            </div>
+        </header>
+
+        <!-- Education Section -->
+        <section class="fade-in delay-1">
+            <h2 class="section-title"><i data-lucide="graduation-cap"></i> Education</h2>
+            
+            <div class="glass-card">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>Sri Eshwar College of Engineering</h3>
+                        <div class="edu-subtitle">B.E CSE(AIML)</div>
+                    </div>
+                    <div class="edu-meta">
+                        <span class="year">2025 - 2028</span>
+                        <span class="score">CGPA: 7.27</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>Nachimuthu Polytechnic College</h3>
+                        <div class="edu-subtitle">Diploma</div>
+                    </div>
+                    <div class="edu-meta">
+                        <span class="year">2022 - 2025</span>
+                        <span class="score">85%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>RGM Matric Higher Sec School</h3>
+                        <div class="edu-subtitle">SSLC</div>
+                    </div>
+                    <div class="edu-meta">
+                        <span class="year">2021 - 2022</span>
+                        <span class="score">71%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internship Section -->
+        <section class="fade-in delay-2">
+            <h2 class="section-title"><i data-lucide="briefcase"></i> Experience</h2>
+            
+            <div class="glass-card">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3 class="project-title">MERN Stack Intern</h3>
+                        <div class="edu-subtitle">BETTER TOMORROW</div>
+                    </div>
+                    <div class="edu-meta">
+                        <span class="year">2025</span>
+                    </div>
+                </div>
+                <p class="project-desc">Completed a 16-day hands-on internship in MERN stack development, focusing on building responsive, user-friendly full-stack web applications.</p>
+                <div class="tech-stack">
+                    <span class="tech-pill">MongoDB</span>
+                    <span class="tech-pill">Express.js</span>
+                    <span class="tech-pill">React.js</span>
+                    <span class="tech-pill">Node.js</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="fade-in delay-3">
+            <h2 class="section-title"><i data-lucide="code"></i> Projects</h2>
+            
+            <div class="glass-card">
+                <h3 class="project-title">Smart Medicine Box</h3>
+                <p class="project-desc">A healthcare-based project developed as a Diploma final year project. This project is designed to help patients take medicines at the correct time.</p>
+                <div class="tech-stack">
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">Flask</span>
+                    <span class="tech-pill">HTML/CSS</span>
+                    <span class="tech-pill">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3 class="project-title">Library Management System</h3>
+                <p class="project-desc">Developed a full-stack Library Management System as part of the MERN internship. The system allows users and members to manage books, track borrowing/returns, and maintain member information efficiently.</p>
+                <div class="tech-stack">
+                    <span class="tech-pill">Java</span>
+                    <span class="tech-pill">React.js</span>
+                    <span class="tech-pill">Node.js</span>
+                    <span class="tech-pill">Express.js</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Srileka B. Built with Modern Web Tech.</p>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
